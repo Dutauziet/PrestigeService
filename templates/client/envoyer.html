@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Envoyer des fichiers - Prestige Service</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#eef2f7;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:100vh;
+
+    padding:20px;
+
+}
+
+.container{
+
+    width:100%;
+    max-width:500px;
+
+    background:white;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+
+}
+
+.header{
+
+    background:#374151;
+
+    color:white;
+
+    padding:35px;
+
+    text-align:center;
+
+}
+
+.header h1{
+
+    font-size:30px;
+
+    margin-bottom:8px;
+
+}
+
+.header p{
+
+    opacity:.9;
+
+    font-size:15px;
+
+}
+
+.content{
+
+    padding:35px;
+
+}
+
+.upload-box{
+
+    border:3px dashed #9ca3af;
+
+    border-radius:16px;
+
+    background:#f9fafb;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.upload-box:hover{
+
+    border-color:#374151;
+
+    background:#f3f4f6;
+
+}
+
+.upload-icon{
+
+    font-size:55px;
+
+    margin-bottom:15px;
+
+}
+
+.upload-title{
+
+    font-size:20px;
+
+    color:#1f2937;
+
+    font-weight:bold;
+
+}
+
+.upload-text{
+
+    color:#6b7280;
+
+    margin-top:10px;
+
+    margin-bottom:25px;
+
+    line-height:1.6;
+
+}
+
+input[type=file]{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    background:white;
+
+    cursor:pointer;
+
+}
+
+.btn{
+
+    width:100%;
+
+    margin-top:30px;
+
+    background:#374151;
+
+    color:white;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    background:#1f2937;
+
+}
+
+.info{
+
+    margin-top:25px;
+
+    background:#f3f4f6;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    color:#4b5563;
+
+    line-height:1.6;
+
+    font-size:14px;
+
+}
+
+.back{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:25px;
+
+    text-decoration:none;
+
+    color:#374151;
+
+    font-weight:bold;
+
+}
+
+.back:hover{
+
+    text-decoration:underline;
+
+}
+
+@media(max-width:500px){
+
+.header{
+
+    padding:28px;
+
+}
+
+.header h1{
+
+    font-size:25px;
+
+}
+
+.content{
+
+    padding:25px;
+
+}
+
+.upload-title{
+
+    font-size:18px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Prestige Service</h1>
+
+        <p>Envoyez vos documents en quelques secondes.</p>
+
+    </div>
+
+    <div class="content">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="upload-box">
+
+                <div class="upload-icon">
+                    📁
+                </div>
+
+                <div class="upload-title">
+                    Sélectionnez vos fichiers
+                </div>
+
+                <div class="upload-text">
+
+                    Vous pouvez envoyer plusieurs fichiers à la fois.<br>
+
+                    Formats acceptés : PDF, Word, Excel, PowerPoint, Images, ZIP, HTML, etc.
+
+                </div>
+
+                <input
+                    type="file"
+                    name="fichiers"
+                    multiple
+                    required>
+
+            </div>
+
+            <button class="btn" type="submit">
+
+                📤 Envoyer les fichiers
+
+            </button>
+
+        </form>
+
+        <div class="info">
+
+            Une fois l'envoi terminé, un code de récupération unique vous sera attribué. Conservez-le soigneusement afin de récupérer vos fichiers une fois le traitement terminé.
+
+        </div>
+
+        <a href="/" class="back">
+
+            ← Retour à l'accueil
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

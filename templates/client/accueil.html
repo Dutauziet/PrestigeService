@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prestige Service</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:#F8FAFC;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+
+.container{
+
+    width:100%;
+
+    max-width:430px;
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:40px 30px;
+
+    text-align:center;
+
+    box-shadow:0 20px 50px rgba(15,23,42,.12);
+
+    border:1px solid #E5E7EB;
+
+}
+
+
+
+.logo{
+
+    width:100px;
+
+    height:100px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#0F172A;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:45px;
+
+    box-shadow:0 10px 25px rgba(15,23,42,.25);
+
+    margin-bottom:25px;
+
+}
+
+
+
+h1{
+
+    color:#0F172A;
+
+    font-size:32px;
+
+    margin-bottom:12px;
+
+}
+
+
+
+.subtitle{
+
+    color:#64748B;
+
+    line-height:1.7;
+
+    font-size:16px;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.services{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.tag{
+
+    background:#F1F5F9;
+
+    color:#334155;
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+}
+
+
+
+.btn{
+
+    width:100%;
+
+    padding:17px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:15px;
+
+    transition:.3s;
+
+}
+
+
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+.envoyer{
+
+    background:#2563EB;
+
+}
+
+
+
+.envoyer:hover{
+
+    background:#1D4ED8;
+
+}
+
+
+
+.recuperer{
+
+    background:#059669;
+
+}
+
+
+
+.recuperer:hover{
+
+    background:#047857;
+
+}
+
+
+
+.info{
+
+    margin-top:25px;
+
+    background:#F8FAFC;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    color:#475569;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+
+
+.footer{
+
+    margin-top:25px;
+
+    color:#94A3B8;
+
+    font-size:13px;
+
+}
+
+
+
+@media(max-width:480px){
+
+
+.container{
+
+    padding:30px 20px;
+
+}
+
+
+.logo{
+
+    width:85px;
+
+    height:85px;
+
+    font-size:38px;
+
+}
+
+
+h1{
+
+    font-size:27px;
+
+}
+
+
+.btn{
+
+    font-size:16px;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+
+<div class="logo">
+
+🖨️
+
+</div>
+
+
+
+<h1>
+
+Prestige Service
+
+</h1>
+
+
+
+<p class="subtitle">
+
+Votre solution simple et rapide pour envoyer vos documents à imprimer et récupérer vos fichiers traités.
+
+</p>
+
+
+
+
+<div class="services">
+
+<span class="tag">
+
+📄 Impression
+
+</span>
+
+
+<span class="tag">
+
+📷 Numérisation
+
+</span>
+
+
+<span class="tag">
+
+📁 Traitement fichiers
+
+</span>
+
+</div>
+
+
+
+
+
+<a href="{% url 'envoyer_fichiers' %}" class="btn envoyer">
+
+📤 Envoyer mes fichiers
+
+</a>
+
+
+
+
+<a href="{% url 'recuperer_fichiers' %}" class="btn recuperer">
+
+📥 Récupérer mes fichiers
+
+</a>
+
+
+
+
+
+<div class="info">
+
+🔒 Vos fichiers sont associés à un code unique de récupération.
+
+</div>
+
+
+
+
+<div class="footer">
+
+Prestige Service © 2026
+
+</div>
+
+
+
+</div>
+
+
+</body>
+
+</html>

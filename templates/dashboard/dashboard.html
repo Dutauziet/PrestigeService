@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prestige Service Dashboard</title>
+
+<meta http-equiv="refresh" content="3">
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+
+    font-family:
+    "Inter",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:#f4f7fb;
+
+    color:#172033;
+
+    padding:25px;
+
+}
+
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+
+.dashboard-container{
+
+    max-width:1350px;
+
+    margin:auto;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    box-shadow:
+    0 20px 50px rgba(15,23,42,.08);
+
+}
+
+
+
+
+/* =========================
+ HEADER
+========================= */
+
+
+.dashboard-header{
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px 30px;
+
+    border-radius:20px;
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f766e,
+    #0891b2
+    );
+
+
+    color:white;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.brand h1{
+
+    margin:0;
+
+    font-size:32px;
+
+    letter-spacing:.3px;
+
+}
+
+
+
+.user-info{
+
+    margin-top:10px;
+
+    color:#dffafa;
+
+    font-size:15px;
+
+}
+
+
+
+.user-info strong{
+
+    color:white;
+
+}
+
+
+
+
+
+/* =========================
+ BUTTONS
+========================= */
+
+
+.btn-logout{
+
+
+    background:white;
+
+    color:#0f766e;
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+
+}
+
+
+
+.btn-logout:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.15);
+
+}
+
+
+
+
+
+.action-buttons{
+
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+
+.btn{
+
+
+    padding:13px 22px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    transition:.3s;
+
+}
+
+
+
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+
+.btn-qr{
+
+    background:#0f766e;
+
+    color:white;
+
+}
+
+
+
+
+.btn-danger{
+
+    background:#ef4444;
+
+    color:white;
+
+}
+
+
+
+
+
+/* =========================
+ TABLE CARD
+========================= */
+
+
+.table-card{
+
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid #e5e7eb;
+
+}
+
+
+
+
+table{
+
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+
+thead{
+
+
+    background:#f8fafc;
+
+}
+
+
+
+th{
+
+
+    text-align:left;
+
+    padding:18px;
+
+    font-size:14px;
+
+    color:#64748b;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+
+}
+
+
+
+
+td{
+
+
+    padding:18px;
+
+    border-top:
+    1px solid #eef2f7;
+
+}
+
+
+
+
+tbody tr{
+
+
+    transition:.25s;
+
+}
+
+
+
+
+tbody tr:hover{
+
+
+    background:#f0fdfa;
+
+}
+
+
+
+
+/* =========================
+ BADGES
+========================= */
+
+
+.status{
+
+
+    background:#ccfbf1;
+
+    color:#0f766e;
+
+    padding:7px 14px;
+
+    border-radius:50px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+
+
+
+
+.file-count{
+
+
+    background:#e0f2fe;
+
+    color:#0369a1;
+
+    padding:7px 14px;
+
+    border-radius:50px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+}
+
+
+
+
+/* =========================
+ ACTION LINKS
+========================= */
+
+
+.action-link{
+
+
+    padding:8px 12px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+
+
+.view{
+
+
+    background:#e0f2fe;
+
+    color:#0369a1;
+
+}
+
+
+
+
+.delete{
+
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+}
+
+
+
+
+
+.view:hover{
+
+    background:#bae6fd;
+
+}
+
+
+
+.delete:hover{
+
+    background:#fecaca;
+
+}
+
+
+
+
+
+/* =========================
+ MOBILE
+========================= */
+
+
+@media(max-width:800px){
+
+
+body{
+
+    padding:15px;
+
+}
+
+
+
+.dashboard-container{
+
+    padding:18px;
+
+}
+
+
+
+.dashboard-header{
+
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+}
+
+
+
+.brand h1{
+
+    font-size:25px;
+
+}
+
+
+
+.table-card{
+
+    overflow-x:auto;
+
+}
+
+
+
+table{
+
+    min-width:900px;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="dashboard-container">
+
+
+
+<div class="dashboard-header">
+
+
+
+<div class="brand">
+
+
+<h1>
+Prestige Service
+</h1>
+
+
+<p class="user-info">
+
+👤 Connecté :
+<strong>
+{{ request.user.username }}
+</strong>
+
+</p>
+
+
+</div>
+
+
+
+
+
+<form method="POST" action="{% url 'deconnexion' %}">
+
+{% csrf_token %}
+
+
+<button class="btn-logout">
+
+🚪 Déconnexion
+
+</button>
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="action-buttons">
+
+
+<a href="{% url 'qr_dashboard' %}" class="btn btn-qr">
+
+📱 Voir Code QR
+
+</a>
+
+
+
+<a href="{% url 'supprimer_toutes_demandes' %}"
+
+class="btn btn-danger"
+
+onclick="return confirm('Supprimer toutes les demandes ?')">
+
+🗑 Supprimer toutes les demandes
+
+</a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="table-card">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>
+Code
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Statut
+</th>
+
+
+<th>
+Fichiers
+</th>
+
+
+<th>
+Action
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody>
+
+
+{% for demande in demandes %}
+
+
+
+<tr>
+
+
+<td>
+
+<strong>
+
+{{ demande.code }}
+
+</strong>
+
+</td>
+
+
+
+<td>
+
+{{ demande.date_creation|date:"d/m/Y H:i" }}
+
+</td>
+
+
+
+<td>
+
+<span class="status">
+
+{{ demande.statut }}
+
+</span>
+
+</td>
+
+
+
+
+<td>
+
+<span class="file-count">
+
+{{ demande.fichiers_clients.count }} fichier(s)
+
+</span>
+
+</td>
+
+
+
+
+<td>
+
+
+<a class="action-link view"
+
+href="{% url 'detail_demande' demande.id %}">
+
+👁 Voir
+
+</a>
+
+
+
+
+<a class="action-link delete"
+
+href="{% url 'supprimer_demande' demande.id %}"
+
+onclick="return confirm('Supprimer cette demande ?')">
+
+🗑 Supprimer
+
+</a>
+
+
+
+</td>
+
+
+
+</tr>
+
+
+
+{% empty %}
+
+
+
+<tr>
+
+<td colspan="5">
+
+Aucune demande disponible
+
+</td>
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>

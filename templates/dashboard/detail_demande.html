@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Demande {{ demande.code }} - Prestige Service
+</title>
+
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:#f4f7fb;
+
+    color:#172033;
+
+    padding:30px;
+
+}
+
+
+
+
+.container{
+
+    max-width:1000px;
+
+    margin:auto;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:
+    0 20px 50px rgba(15,23,42,.08);
+
+}
+
+
+
+
+
+
+/* HEADER */
+
+
+.header{
+
+
+    background:
+    linear-gradient(
+    135deg,
+    #0f766e,
+    #0891b2
+    );
+
+
+    padding:30px;
+
+    border-radius:20px;
+
+    color:white;
+
+    margin-bottom:30px;
+
+
+}
+
+
+
+.logo{
+
+
+    font-size:32px;
+
+    font-weight:700;
+
+}
+
+
+
+.subtitle{
+
+
+    margin-top:10px;
+
+    color:#dffafa;
+
+}
+
+
+
+
+
+/* CODE */
+
+
+.code-box{
+
+
+    background:#ecfeff;
+
+    border-left:6px solid #0f766e;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    margin-bottom:35px;
+
+
+}
+
+
+
+
+.code-label{
+
+
+    color:#64748b;
+
+    margin-bottom:10px;
+
+
+}
+
+
+
+.code{
+
+
+    font-size:32px;
+
+    font-weight:800;
+
+    color:#0f766e;
+
+    letter-spacing:2px;
+
+
+}
+
+
+
+
+
+
+/* SECTION */
+
+
+.section{
+
+
+    margin-top:35px;
+
+
+}
+
+
+
+h2,h3{
+
+
+    color:#0f172a;
+
+}
+
+
+
+
+
+/* FICHIERS */
+
+
+.file-list{
+
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+
+
+.file-item{
+
+
+    background:#f8fafc;
+
+    border:1px solid #e2e8f0;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    margin-bottom:12px;
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    transition:.25s;
+
+
+}
+
+
+
+.file-item:hover{
+
+
+    background:#f0fdfa;
+
+    transform:translateX(5px);
+
+
+}
+
+
+
+.file-item span{
+
+
+    font-weight:600;
+
+    color:#334155;
+
+}
+
+
+
+.file-item a{
+
+
+    background:#e0f2fe;
+
+    color:#0369a1;
+
+    padding:9px 15px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+
+}
+
+
+
+.file-item a:hover{
+
+
+    background:#bae6fd;
+
+
+}
+
+
+
+
+
+
+
+/* UPLOAD */
+
+
+.upload-box{
+
+
+    background:#f8fafc;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    border:2px dashed #94a3b8;
+
+
+}
+
+
+
+label{
+
+
+    font-weight:600;
+
+    color:#475569;
+
+}
+
+
+
+input[type="file"]{
+
+
+    width:100%;
+
+    padding:15px;
+
+    margin:20px 0;
+
+    background:white;
+
+    border-radius:12px;
+
+    border:1px solid #cbd5e1;
+
+
+}
+
+
+
+
+
+
+button{
+
+
+    background:#0f766e;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 28px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+
+}
+
+
+
+button:hover{
+
+
+    background:#115e59;
+
+    transform:translateY(-2px);
+
+
+}
+
+
+
+
+
+
+
+/* RETOUR */
+
+
+.back{
+
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    color:#64748b;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+
+}
+
+
+
+.back:hover{
+
+
+    color:#0f766e;
+
+
+}
+
+
+
+
+
+
+
+/* MOBILE */
+
+
+@media(max-width:700px){
+
+
+body{
+
+    padding:15px;
+
+}
+
+
+
+.container{
+
+    padding:20px;
+
+}
+
+
+
+.logo{
+
+    font-size:26px;
+
+}
+
+
+
+.file-item{
+
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+
+}
+
+
+
+.code{
+
+
+    font-size:25px;
+
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+
+
+<div class="header">
+
+
+<div class="logo">
+
+Prestige Service
+
+</div>
+
+
+<div class="subtitle">
+
+Gestion des fichiers clients
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="code-box">
+
+
+<h2>
+
+📌 Détail de la demande
+
+</h2>
+
+
+<p class="code-label">
+
+Code de récupération
+
+</p>
+
+
+<div class="code">
+
+{{ demande.code }}
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="section">
+
+
+<h3>
+
+📂 Fichiers reçus du client
+
+</h3>
+
+
+
+
+<ul class="file-list">
+
+
+{% for fichier in demande.fichiers_clients.all %}
+
+
+
+<li class="file-item">
+
+
+<span>
+
+📄 {{ fichier.fichier.name }}
+
+</span>
+
+
+
+
+<a href="{{ fichier.fichier.url }}" download>
+
+Télécharger
+
+</a>
+
+
+
+</li>
+
+
+
+{% empty %}
+
+
+<li>
+
+Aucun fichier reçu.
+
+</li>
+
+
+{% endfor %}
+
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="section">
+
+
+<h3>
+
+📤 Envoyer les fichiers terminés au client
+
+</h3>
+
+
+
+
+<div class="upload-box">
+
+
+
+<form method="POST" enctype="multipart/form-data">
+
+
+{% csrf_token %}
+
+
+
+<label>
+
+Sélectionner plusieurs fichiers :
+
+</label>
+
+
+
+
+<input 
+
+type="file"
+
+name="fichiers"
+
+multiple
+
+required
+
+>
+
+
+
+
+<button>
+
+📤 Envoyer au client
+
+</button>
+
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<a href="{% url 'dashboard' %}" class="back">
+
+← Retour au dashboard
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+
+
+</body>
+
+</html>
